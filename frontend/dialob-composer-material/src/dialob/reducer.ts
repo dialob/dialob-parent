@@ -512,12 +512,13 @@ const setMetadataValue = (state: ComposerState, attr: string, value: any): void 
 }
 
 const setContextValue = (state: ComposerState, name: string, value: string): void => {
-  if (state.metadata.composer) {
-    if (!state.metadata.composer?.contextValues) {
-      state.metadata.composer.contextValues = {};
-    }
-    state.metadata.composer.contextValues[name] = value;
+  if (!state.metadata.composer) {
+    state.metadata.composer = {};
   }
+  if (!state.metadata.composer.contextValues) {
+    state.metadata.composer.contextValues = {};
+  }
+  state.metadata.composer.contextValues[name] = value;
 }
 
 const createVariable = (state: ComposerState, context: boolean, insertAfterIndex?: number): void => {

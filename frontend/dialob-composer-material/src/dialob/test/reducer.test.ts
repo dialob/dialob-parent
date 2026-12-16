@@ -881,6 +881,29 @@ test('Set context value, first time', () => {
   expect(newState.metadata.composer?.contextValues?.['test']).toBe('testing123');
 });
 
+test('Set context value when form has no composer metadata', () => {
+  const form = structuredClone(testForm) as ComposerState;
+  delete form.metadata.composer;
+  const action: ComposerAction = {
+    type: 'setContextValue',
+    name: 'ctx1',
+    value: 'value1'
+  };
+  const newState = formReducer(form, action);
+  expect(newState.metadata.composer?.contextValues).toEqual({ ctx1: 'value1' });
+});
+
+test('Set context value keeps other composer metadata', () => {
+  const action: ComposerAction = {
+    type: 'setContextValue',
+    name: 'ctx1',
+    value: 'value1'
+  };
+  const newState = formReducer(testForm, action);
+  expect(newState.metadata.composer?.globalValueSets).toEqual(testForm.metadata.composer.globalValueSets);
+  expect(newState.metadata.composer?.contextValues?.['ctx1']).toBe('value1');
+});
+
 test('Set context value', () => {
   const action: ComposerAction = {
     type: 'setContextValue',
