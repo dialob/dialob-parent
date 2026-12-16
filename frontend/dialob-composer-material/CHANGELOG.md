@@ -1,5 +1,11 @@
 # @dialob/dialob-composer-material
 
+## 0.0.23
+
+### Patch Changes
+
+- fixed setting context values when starting preview
+
 ## 0.0.22
 
 ### Patch Changes
